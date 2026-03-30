@@ -38,7 +38,7 @@ public class CustomExceptionHandler {
     }
 
     @ExceptionHandler(AgendaNotFoundException.class)
-    public ResponseEntity<Object> handleFilmNotFoundException(AgendaNotFoundException ex, WebRequest request) {
+    public ResponseEntity<Object> handleAgendaNotFoundException(AgendaNotFoundException ex, WebRequest request) {
 
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());
@@ -70,5 +70,16 @@ public class CustomExceptionHandler {
         body.put("status", HttpStatus.FORBIDDEN);
 
         return new ResponseEntity<>(body, HttpStatus.FORBIDDEN);
+    }
+
+    @ExceptionHandler(UtenteNotFoundException.class)
+    public ResponseEntity<Object> handleUtenteNotFoundException(UtenteNotFoundException ex, WebRequest request) {
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("message", ex.getMessage());
+        body.put("status", HttpStatus.NOT_FOUND);
+
+        return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
 }

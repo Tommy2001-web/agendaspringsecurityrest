@@ -29,12 +29,13 @@ public class AgendaController {
     // elencandoli grazie al ControllerAdvice
     @PostMapping
     public AgendaDTO createNew(@Valid @RequestBody AgendaDTO agendaInput) {
-        // se mi viene inviato un id jpa lo interpreta come update ed a me (producer)
-        // non sta bene
         if (agendaInput.getId() != null)
             throw new IdNotNullForInsertException("Non è ammesso fornire un id per la creazione");
 
-        Agenda agendaInserito = agendaService.inserisciNuovo(agendaInput.buildAgendaModel());
+        Agenda agendaToInsert = agendaInput.buildAgendaModel();
+
+        Agenda agendaInserito = agendaService.inserisciNuovo(agendaToInsert);
+
         return AgendaDTO.buildAgendaDTOFromModel(agendaInserito, true);
     }
 
