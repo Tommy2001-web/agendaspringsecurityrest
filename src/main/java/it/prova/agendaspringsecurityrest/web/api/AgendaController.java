@@ -40,7 +40,7 @@ public class AgendaController {
     }
 
     @GetMapping("/{id}")
-    public AgendaDTO findById(@PathVariable(value = "id", required = true) long id) {
+    public AgendaDTO findById(@PathVariable(value = "id", required = true) Long id) {
         Agenda agenda = agendaService.caricaSingoloElemento(id);
 
         if (agenda == null)
@@ -54,5 +54,10 @@ public class AgendaController {
         agendaInput.setId(id);
         Agenda agendaAggiornata = agendaService.aggiorna(agendaInput.buildAgendaModel());
         return AgendaDTO.buildAgendaDTOFromModel(agendaAggiornata, true);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete (@PathVariable (value = "id", required = true) Long id) {
+        agendaService.rimuovi(id);
     }
 }

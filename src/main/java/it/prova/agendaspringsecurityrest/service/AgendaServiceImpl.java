@@ -75,7 +75,6 @@ public class AgendaServiceImpl implements AgendaService {
             }
         } else {
             // Admin può inserire per chiunque
-            // Facoltativo: controllare che l'utente passato esista
             Utente utente = utenteRepository.findById(agendaInstance.getUtente().getId())
                     .orElseThrow(() -> new UtenteNotFoundException("Utente non trovato"));
             agendaInstance.setUtente(utente);
@@ -86,6 +85,23 @@ public class AgendaServiceImpl implements AgendaService {
 
     @Override
     public void rimuovi(Long idToRemove) {
+
+        Utente utenteAutenticato = authService.getUtenteAutenticato();
+        Agenda agendaInstance = agendaRepository.findById(idToRemove).orElseThrow(() -> new AgendaNotFoundException("agenda da eliminare non presente sul db"));
+
+        // Se l'utente NON è admin, deve eliminare solo per se stesso
+        if (!utenteAutenticato.isAdmin()) {
+            if (!agendaInstance.getUtente().getId().equals(utenteAutenticato.getId())) {
+                throw new ForbiddenAccessException(
+                        "Accesso negato: non puoi eliminare l'agenda di un altro utente"
+                );
+            }
+        } else {
+            // Admin può eliminare per chiunque
+            utenteRepository.findById(agendaInstance.getUtente().getId())
+                .orElseThrow(() -> new UtenteNotFoundException("Utente non trovato"));
+
+        }
         agendaRepository.deleteById(idToRemove);
     }
 }
