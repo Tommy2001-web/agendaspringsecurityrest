@@ -1,6 +1,8 @@
 package it.prova.agendaspringsecurityrest.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -62,6 +64,29 @@ public class Utente {
         this.id = id;
         this.email = email;
         this.stato = stato;
+    }
+
+    public Utente(Long id, String username, String password, String nome, String cognome, String email, LocalDate dateCreated, StatoUtente stato) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.email = email;
+        this.dateCreated = dateCreated;
+        this.stato = stato;
+    }
+
+    public Utente(String username, String password, String nome, String cognome, String email, LocalDate dateCreated, List<Agenda> agende, StatoUtente stato, Set<Ruolo> ruoli) {
+        this.username = username;
+        this.password = password;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.email = email;
+        this.dateCreated = dateCreated;
+        this.agende = agende;
+        this.stato = stato;
+        this.ruoli = ruoli;
     }
 
     public Long getId() {

@@ -10,25 +10,20 @@ import java.time.LocalDateTime;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgendaDTO {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+
     private Long id;
 
-    @Column(name = "descrizione")
     @NotBlank(message = "inserire una descrizione valida")
     private String descrizione;
 
-    @Column(name = "data_ora_inizio")
     @NotNull(message = "inserire una data e ora di inizio validi")
     private LocalDateTime dataOraInizio;
 
-    @Column(name = "data_ora_fine")
     @NotNull(message = "inserire una data e ora di fine validi")
     private LocalDateTime dataOraFine;
 
     @JsonIgnoreProperties(value = {"agende"})
-    private UtenteDTO utente;
+    private Long utenteId;
 
     public AgendaDTO(String descrizione, LocalDateTime dataOraInizio, LocalDateTime dataOraFine, UtenteDTO utente) {
         this.descrizione = descrizione;

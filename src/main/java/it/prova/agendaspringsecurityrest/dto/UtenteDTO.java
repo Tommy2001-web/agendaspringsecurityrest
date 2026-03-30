@@ -42,20 +42,16 @@ public class UtenteDTO {
 
     private Long[] ruoliIds;
 
-    @JsonIgnoreProperties(value = {"utente"})
-    private List<Agenda> agende;
-
     public UtenteDTO() {
     }
 
-    public UtenteDTO(Long id, String username, String nome, String cognome, StatoUtente stato, List<Agenda> agende) {
+    public UtenteDTO(Long id, String username, String nome, String cognome, StatoUtente stato) {
         super();
         this.id = id;
         this.username = username;
         this.nome = nome;
         this.cognome = cognome;
         this.stato = stato;
-        this.agende = agende;
     }
 
     public Long getId() {
@@ -138,17 +134,11 @@ public class UtenteDTO {
         this.ruoliIds = ruoliIds;
     }
 
-    public List<Agenda> getAgende() {
-        return agende;
-    }
 
-    public void setAgende(List<Agenda> agende) {
-        this.agende = agende;
-    }
 
     public Utente buildUtenteModel(boolean includeIdRoles) {
         Utente result = new Utente(this.id, this.username, this.password, this.nome, this.cognome, this.email,
-                this.dateCreated, this.agende, this.stato );
+                this.dateCreated, this.stato );
         if (includeIdRoles && ruoliIds != null)
             result.setRuoli(Arrays.asList(ruoliIds).stream().map(id -> new Ruolo(id)).collect(Collectors.toSet()));
 
