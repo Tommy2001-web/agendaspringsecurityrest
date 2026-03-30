@@ -52,7 +52,6 @@ public class AgendaServiceImpl implements AgendaService {
 
     @Override
     public Agenda aggiorna(Agenda agendaInstance) {
-
         Agenda agendaEsistente = caricaSingoloElemento(agendaInstance.getId());
 
         agendaEsistente.setDescrizione(agendaInstance.getDescrizione());

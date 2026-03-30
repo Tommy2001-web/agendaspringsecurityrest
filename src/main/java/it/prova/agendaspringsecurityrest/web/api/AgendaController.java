@@ -48,4 +48,11 @@ public class AgendaController {
 
         return AgendaDTO.buildAgendaDTOFromModel(agenda, true);
     }
+
+    @PutMapping("/{id}")
+    public AgendaDTO update(@PathVariable Long id, @Valid @RequestBody AgendaDTO agendaInput) {
+        agendaInput.setId(id);
+        Agenda agendaAggiornata = agendaService.aggiorna(agendaInput.buildAgendaModel());
+        return AgendaDTO.buildAgendaDTOFromModel(agendaAggiornata, true);
+    }
 }
