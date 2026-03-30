@@ -1,7 +1,7 @@
 package it.prova.agendaspringsecurityrest.security;
 
 import it.prova.agendaspringsecurityrest.model.Utente;
-import it.prova.agendaspringsecurityrest.repository.utente.UtenteRepository;
+import it.prova.agendaspringsecurityrest.repository.UtenteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;

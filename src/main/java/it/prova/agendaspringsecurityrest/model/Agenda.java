@@ -1,6 +1,8 @@
 package it.prova.agendaspringsecurityrest.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -29,11 +31,24 @@ public class Agenda {
     public Agenda() {
     }
 
+    public Agenda(Long id, String descrizione, LocalDateTime dataOraInizio, LocalDateTime dataOraFine) {
+        this.id = id;
+        this.descrizione = descrizione;
+        this.dataOraInizio = dataOraInizio;
+        this.dataOraFine = dataOraFine;
+    }
+
     public Agenda(String descrizione, LocalDateTime dataOraInizio, LocalDateTime dataOraFine, Utente utente) {
         this.descrizione = descrizione;
         this.dataOraInizio = dataOraInizio;
         this.dataOraFine = dataOraFine;
         this.utente = utente;
+    }
+
+    public Agenda(String descrizione, LocalDateTime dataOraInizio, LocalDateTime dataOraFine) {
+        this.descrizione = descrizione;
+        this.dataOraInizio = dataOraInizio;
+        this.dataOraFine = dataOraFine;
     }
 
     public Long getId() {

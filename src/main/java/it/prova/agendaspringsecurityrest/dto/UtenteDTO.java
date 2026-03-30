@@ -148,7 +148,7 @@ public class UtenteDTO {
     // niente password...
     public static UtenteDTO buildUtenteDTOFromModel(Utente utenteModel) {
         UtenteDTO result = new UtenteDTO(utenteModel.getId(), utenteModel.getUsername(), utenteModel.getNome(),
-                utenteModel.getCognome(), utenteModel.getStato(), utenteModel.getAgende());
+                utenteModel.getCognome(), utenteModel.getStato());
 
         if (!utenteModel.getRuoli().isEmpty())
             result.ruoliIds = utenteModel.getRuoli().stream().map(r -> r.getId()).collect(Collectors.toList())
