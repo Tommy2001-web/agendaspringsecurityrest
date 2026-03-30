@@ -94,25 +94,21 @@ public class AgendaDTO {
         return result;
     }
 
-    public static AgendaDTO buildAgendaDTOFromModel(Agenda agendaModel, boolean includeRegisti) {
+    public static AgendaDTO buildAgendaDTOFromModel(Agenda agendaModel, boolean includeUtenti) {
         AgendaDTO result = new AgendaDTO(agendaModel.getId(), agendaModel.getDescrizione(), agendaModel.getDataOraInizio(),
                 agendaModel.getDataOraFine());
 
-        if (includeRegisti)
+        if (includeUtenti)
             result.setUtente(UtenteDTO.buildUtenteDTOFromModel(agendaModel.getUtente()));
 
         return result;
     }
 
     public static List<AgendaDTO> createAgendaDTOListFromModelList(List<Agenda> modelListInput, boolean includeUtenti) {
-        return modelListInput.stream().map(agendaEntity -> {
-            return AgendaDTO.buildAgendaDTOFromModel(agendaEntity, includeUtenti);
-        }).collect(Collectors.toList());
+        return modelListInput.stream().map(agendaEntity -> AgendaDTO.buildAgendaDTOFromModel(agendaEntity, includeUtenti)).collect(Collectors.toList());
     }
 
     public static Set<AgendaDTO> createAgendaDTOSetFromModelSet(Set<Agenda> modelListInput, boolean includeUtenti) {
-        return modelListInput.stream().map(agendaEntity -> {
-            return AgendaDTO.buildAgendaDTOFromModel(agendaEntity, includeUtenti);
-        }).collect(Collectors.toSet());
+        return modelListInput.stream().map(agendaEntity -> AgendaDTO.buildAgendaDTOFromModel(agendaEntity, includeUtenti)).collect(Collectors.toSet());
     }
 }

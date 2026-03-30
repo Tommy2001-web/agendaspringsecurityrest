@@ -59,4 +59,16 @@ public class CustomExceptionHandler {
 
         return new ResponseEntity<>(body, HttpStatus.UNPROCESSABLE_ENTITY);
     }
+
+    @ExceptionHandler(ForbiddenAccessException.class)
+    public ResponseEntity<Object> handleForbiddenAccessException(ForbiddenAccessException ex,
+                                                                    WebRequest request) {
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("message", ex.getMessage());
+        body.put("status", HttpStatus.FORBIDDEN);
+
+        return new ResponseEntity<>(body, HttpStatus.FORBIDDEN);
+    }
 }

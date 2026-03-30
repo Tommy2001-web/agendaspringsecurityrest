@@ -1,7 +1,6 @@
 package it.prova.agendaspringsecurityrest.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import it.prova.agendaspringsecurityrest.model.Agenda;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import it.prova.agendaspringsecurityrest.model.Ruolo;
 import it.prova.agendaspringsecurityrest.model.StatoUtente;
 import it.prova.agendaspringsecurityrest.model.Utente;
@@ -10,9 +9,9 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.List;
 import java.util.stream.Collectors;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class UtenteDTO {
 
     private Long id;
